@@ -13,7 +13,7 @@
 #
 # Uses commonly used Linux utilities: grep, sed, tr
 
-VERSION="0.1"
+VERSION="0.2"
 REQUIREPACKAGES=""
 USEPACKAGES=""
 
