@@ -50,7 +50,13 @@ function fetchdeps() {
     USEPACKAGES=$(grep -rhiIPzo "usepackage(\[.*\])*{.*}" *.tex *.cls *.sty 2>/dev/null | grep -Pzo "\{.*?\}" |  sed -e 's/,/}{/g' |  grep -Pzo "\{[0-9A-Za-z-_]+\}" | sed -e "s/{/tex(/g" -e "s/}/.sty) /g" | tr '\n' ' ' | tr -d '\0')
     USEPACKAGES=${USEPACKAGES}
 
-    echo "Following packages detected: $REQUIREPACKAGES $USEPACKAGES"
+    if [ -n "$REQUIREPACKAGES" ] || [ -n "$USEPACKAGES" ]
+    then
+        echo "Following packages detected: $REQUIREPACKAGES $USEPACKAGES"
+    else
+        echo "No packages to install detected"
+        exit 0
+    fi
 }
 
 function installdeps() {
@@ -60,7 +66,8 @@ function installdeps() {
         echo "Exiting"
         exit -1
     fi
-    sudo dnf install $REQUIREPACKAGES $USEPACKAGES --setopt=strict=0
+
+    sudo dnf install "${REQUIREPACKAGES}" "${USEPACKAGES}" --setopt=strict=0
 }
 
 
@@ -82,7 +89,7 @@ then
 fi
 
 # parse options
-while getopts "dih" OPTION
+while getopts "divh" OPTION
 do
     case $OPTION in
         d)
