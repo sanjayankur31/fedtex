@@ -72,14 +72,14 @@ function installdeps() {
 
 
 function usage() {
-    echo "$0: Install required Texlive packages for a LaTeX project on Fedora"
+    echo "fedtex: Install required Texlive packages for a LaTeX project on Fedora"
     echo
-    echo "Usage: $0 [-divh]"
+    echo "Usage: fedtex [-divh]"
     echo
-    echo "-d: dry run, only print required packages"
-    echo "-i: also attempt to install packages"
-    echo "-v: print version"
-    echo "-h: print this help text and exit"
+    echo "-d dry run, only print required packages"
+    echo "-i also attempt to install packages"
+    echo "-v print version"
+    echo "-h print this help text and exit"
 }
 
 if [ $# -ne 1 ]
