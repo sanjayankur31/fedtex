@@ -46,9 +46,7 @@ function fetchdeps() {
     fi
 
     REQUIREPACKAGES=$(grep -rhiIPzo "requirepackage(\[.*\])*{.*}" *.tex *.cls *.sty 2>/dev/null | grep -Pzo "\{.*?\}" | sed -e 's/,/}{/g' | grep -Pzo "\{[0-9A-Za-z-_]+\}" | sed -e "s/{/tex(/g" -e "s/}/.sty) /g" | tr '\n' ' ' | tr -d '\0')
-    REQUIREPACKAGES=${REQUIREPACKAGES}
     USEPACKAGES=$(grep -rhiIPzo "usepackage(\[.*\])*{.*}" *.tex *.cls *.sty 2>/dev/null | grep -Pzo "\{.*?\}" |  sed -e 's/,/}{/g' |  grep -Pzo "\{[0-9A-Za-z-_]+\}" | sed -e "s/{/tex(/g" -e "s/}/.sty) /g" | tr '\n' ' ' | tr -d '\0')
-    USEPACKAGES=${USEPACKAGES}
 
     if [ -n "$REQUIREPACKAGES" ] || [ -n "$USEPACKAGES" ]
     then
@@ -67,7 +65,7 @@ function installdeps() {
         exit -1
     fi
 
-    sudo dnf install "${REQUIREPACKAGES}" "${USEPACKAGES}" --setopt=strict=0
+    sudo dnf install ${REQUIREPACKAGES} ${USEPACKAGES} --setopt=strict=0
 }
 
 
