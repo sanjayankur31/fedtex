@@ -52,7 +52,7 @@ function fetchdeps() {
     then
         echo "Following packages detected: $REQUIREPACKAGES $USEPACKAGES"
     else
-        echo "No packages to install detected"
+        echo "No packages detected"
         exit 0
     fi
 }
@@ -68,6 +68,16 @@ function installdeps() {
     sudo dnf install ${REQUIREPACKAGES} ${USEPACKAGES} --setopt=strict=0
 }
 
+function uninstalldeps() {
+    if ! command -v dnf &> /dev/null
+    then
+        echo "dnf is not available on this system."
+        echo "Exiting"
+        exit -1
+    fi
+
+    sudo dnf remove ${REQUIREPACKAGES} ${USEPACKAGES} --setopt=strict=0 --setopt=optional_metadata_types=all
+}
 
 function usage() {
     echo "fedtex: Install required Texlive packages for a LaTeX project on Fedora"
@@ -76,6 +86,7 @@ function usage() {
     echo
     echo "-d dry run, only print required packages"
     echo "-i also attempt to install packages"
+    echo "-u uninstall packages"
     echo "-v print version"
     echo "-h print this help text and exit"
 }
@@ -87,7 +98,7 @@ then
 fi
 
 # parse options
-while getopts "divh" OPTION
+while getopts "diuvh" OPTION
 do
     case $OPTION in
         d)
@@ -97,6 +108,11 @@ do
         i)
             fetchdeps
             installdeps
+            exit 0
+            ;;
+        u)
+            fetchdeps
+            uninstalldeps
             exit 0
             ;;
         v)
